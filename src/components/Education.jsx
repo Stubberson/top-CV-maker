@@ -1,6 +1,4 @@
-import { useState } from "react"
-
-function EducationItem() {
+function EducationItem({ id, onRemove }) {
     return (
         <>
             <form id="education-form" action="">
@@ -17,8 +15,8 @@ function EducationItem() {
                     End date: <input type="date" name="end-date"/>
                 </label>
                 
-                <button className="add-section" type="submit">Add</button>
-                <button className="remove-section">Remove</button>
+                <button className="add-section" onClick={event => event.preventDefault()}>Add</button>
+                <button className="remove-section" onClick={onRemove}>Remove</button>
             </form>
         </>
     )

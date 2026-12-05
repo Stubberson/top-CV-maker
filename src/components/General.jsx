@@ -14,10 +14,6 @@ function General() {
                 <label>
                     Place of residence: <input type="text" name="location" />
                 </label>
-                
-                
-                <button className="add-section" type="submit">Add</button>
-                <button className="remove-section">Remove</button>
             </form>
         </>
     )
