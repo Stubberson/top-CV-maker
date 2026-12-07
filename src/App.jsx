@@ -31,32 +31,48 @@ function App() {
   return (
     <>
       <h1>Create your Resumé</h1>
-      <section className="forms">
-        <section className='general'>
-          <General />
-        </section>
-        <section className='education'>
-          <h2>Education</h2>
-          <button 
-            id='add-education'
-            onClick={() => addItem('education')}>
-            Add
-          </button>
-          {educationItems.map(item =>
-            <EducationItem key={item.id} id={item.id} onRemove={() => removeItem('education', item.id)} />
-          )}
-        </section>
-        <section className='experience'>
-          <h2>Experience</h2>
-          <button id='add-experience'
-            onClick={() => addItem('experience')}>
-            Add
-          </button>
-          {experienceItems.map(item =>
-            <ExperienceItem key={item.id} id={item.id} onRemove={() => removeItem('experience', item.id)} />
-          )}
-        </section>
-      </section>
+
+      <div id='general-wrapper' className="box-wrapper">
+        <h2>General</h2>
+        <General />
+      </div>
+    
+      
+      <div id='education-wrapper' className='box-wrapper'>
+        <h2>Education</h2>
+        <table id='education-table'>
+          <thead>
+            <tr>
+              <th scope='col'>Institution</th>
+              <th scope='col'>Degree title</th>
+              <th scope='col'>Programme</th>
+              <th scope='col'>Start date</th>
+              <th scope='col'>End date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            { educationItems.map(item =>
+              <EducationItem key={item.id} id={item.id} onRemove={() => removeItem('education', item.id)} />
+            ) }
+          </tbody>
+        </table>
+        <button
+          id='add-education'
+          onClick={() => addItem('education')}>
+          Add
+        </button>
+      </div>
+      
+      
+        <h2>Experience</h2>
+        <button id='add-experience'
+          onClick={() => addItem('experience')}>
+          Add
+        </button>
+        {experienceItems.map(item =>
+          <ExperienceItem key={item.id} id={item.id} onRemove={() => removeItem('experience', item.id)} />
+        )}
     </>
   )
 }

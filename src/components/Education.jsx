@@ -1,24 +1,17 @@
+import '../styles/Education.css'
+
 function EducationItem({ id, onRemove }) {
     return (
-        <>
-            <form id="education-form" action="">
-                <label>
-                    School name: <input type="text" name="school" />
-                </label>
-                <label>
-                    Title of study: <input type="text" name="study-title" />
-                </label>
-                <label>
-                    Start date: <input type="date" name="start-date"/>
-                </label>
-                <label>
-                    End date: <input type="date" name="end-date"/>
-                </label>
-                
-                <button className="preview-item" onClick={event => event.preventDefault()}>Preview</button>
-                <button className="remove-item" onClick={onRemove}>Remove</button>
-            </form>
-        </>
+        // return a table row that's added onto education table
+        <tr className='education-item'>
+            <td><input type="text" name="instituiton" placeholder='e.g. Harvard University' /></td>
+            <td><input type="text" name="degree-title" placeholder='e.g. MSc' /></td>
+            <td><input type="text" name="programme" placeholder='e.g. Economics' /></td>
+            <td><input type="date" name="start-date"/></td>
+            <td><input type="date" name="end-date"/></td>
+            
+            <button className="remove-item" onClick={onRemove}>Remove</button>
+        </tr>
     )
 }
 
