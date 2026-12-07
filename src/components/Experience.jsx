@@ -18,8 +18,8 @@ function ExperienceItem({ id, onRemove }) {
                     End date: <input type="date" name="end-date"/>
                 </label>
                 
-                <button className="add-section" onClick={event => event.preventDefault()}>Add</button>
-                <button className="remove-section" onClick={onRemove}>Remove</button>
+                <button className="preview-item" onClick={event => event.preventDefault()}>Preview</button>
+                <button className="remove-item" onClick={onRemove}>Remove</button>
             </form>
         </>
     )

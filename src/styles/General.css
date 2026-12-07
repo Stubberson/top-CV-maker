@@ -1,0 +1,65 @@
+div.box-wrapper {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid black;
+
+    & > label {
+        border-bottom: 1px solid black;
+    }
+
+    & input:focus {
+        /* background-color: aliceblue; */
+        outline: 1px solid red;
+        outline-offset: -1px;
+    }
+}
+
+#name-wrapper {
+    & input {
+        font-size: large;
+        text-align: center;
+        padding: 24px;
+        border: none;
+    }
+}
+
+#dob-wrapper {
+    & div {
+        display: flex;
+        justify-content: center;
+        padding: 24px;
+
+        & label {
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    & input {
+        border: 0.5px solid grey;
+        margin: 0 6px;
+        padding: 6px;
+    }
+}
+
+#location-email-wrapper {
+    flex-direction: row;
+    gap: 2px;
+    background-color: black;
+
+    & div {
+        display: flex;
+        flex-direction: column;
+        flex: auto;
+        background-color: white;
+
+        & label {
+            border-bottom: 1px solid black;
+        }
+
+        & input {
+            padding: 6px;
+            border: none;
+        }
+    }
+}
