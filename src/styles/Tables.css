@@ -11,7 +11,10 @@ table {
         display: flex;
         align-items: center;
         min-width: fit-content;
-        padding: 2px;
+    }
+
+    & .placeholder-col {
+        min-height: 33px;
     }
 
     & tbody tr:not(tr:last-of-type) {
@@ -33,17 +36,12 @@ table {
 
     & textarea:focus {
         background-color: aliceblue;
-        outline: 1px solid red;
+        outline: 1px solid var(--blue-highlight);
     }
 
     & input {
         width: 100%;
         border: none;
-    }
-
-    & .date-col, .placeholder-col, td:has(input[type='date']), td:has(button) {
-        min-width: 80px;
-        max-width: 80px;
     }
 
     & input:focus {
@@ -53,7 +51,15 @@ table {
 
     & td:has(input:focus) {
         background-color: aliceblue;
-        outline: 1px solid red;
+        outline: 1px solid var(--blue-highlight);
+    }
+
+    & button {
+        border: 1px solid black;
+    }
+
+    & button:focus {
+        outline: 1px solid var(--blue-highlight);
     }
 }
 

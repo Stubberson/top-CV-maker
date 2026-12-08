@@ -1,12 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+    --text-black: rgb(61, 64, 67);
+    --text-grey: rgb(176, 180, 185);
+    --blue-highlight: rgb(56, 113, 224);
+    --red-highlight: rgb(237, 118, 129);
+}
+
+body {
+    padding: 24px;
+}
+
 *, *::before, *::after {
     box-sizing: border-box;
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--text-black);
 }
 
 *:not(dialog) {
     margin: 0;
 }
 
+h2, h3 {
+    font-weight: 100;
+}
+
+input, textarea {
+    font-family: "Atkinson Hyperlegible Mono", sans-serif;
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--text-grey);
+}
+
+button {
+    min-width: 50px;
+    max-height: fit-content;
+}
+
+button:hover {
+    background-color: rgb(215, 215, 215);
+    cursor: pointer;
+}
+
 .section-wrapper {
     margin-bottom: 12px;
 }
 
+.title-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    border-top: 2px solid black; border-right: 2px solid black; border-left: 2px solid black;
+    padding: 6px;
+
+    & button {
+        border: 1px solid black;
+        position: absolute;
+        left: 110px;
+    }
+
+    & button:focus {
+        outline: 1px solid var(--blue-highlight);
+    }
+}

@@ -1,21 +1,31 @@
+:root {
+    --text-black: rgb(61, 64, 67);
+    --blue-highlight: rgb(56, 113, 224);
+    --red-highlight: rgb(237, 118, 129);
+}
+
 .box-wrapper {
     display: flex;
     flex-direction: column;
     border: 2px solid black;
 
-    & label, span {
+
+    & h3 {
         padding: 6px;
         border-bottom: 1px solid black;
     }
 
     & input:focus {
         background-color: aliceblue;
-        outline: 1px solid red;
+        outline: 1px solid var(--blue-highlight);
         outline-offset: -1px;
     }
 }
 
+
 #name-wrapper {
+    border-bottom: 0;
+
     & input {
         font-size: large;
         text-align: center;
@@ -25,6 +35,8 @@
 }
 
 #dob-wrapper {
+    border-bottom: 0;
+
     & div {
         display: flex;
         justify-content: center;
@@ -34,12 +46,14 @@
             display: flex;
             align-items: center;
             border-bottom: none;
+            margin-left: 4px;
         }
     }
 
     & input {
         border: 0.5px solid grey;
         padding: 6px;
+        margin-left: 4px;
     }
 }
 

@@ -4,12 +4,12 @@ function General() {
     return (
         <>
             <div id="name-wrapper" className='box-wrapper'>
-                <label htmlFor='full-name'>Full name</label>
+                <h3>Full name</h3>
                 <input type="text" id="full-name" />
             </div>
 
             <div id="dob-wrapper" className="box-wrapper">
-                <span>Date of birth</span>
+                <h3>Date of birth</h3>
 
                 <div>
                     <label htmlFor="dob-year">Year</label>
@@ -26,13 +26,13 @@ function General() {
 
             <div id="location-email-wrapper" className='box-wrapper'>
                 <div>
-                    <label htmlFor='location'>Place of residence</label>
+                    <h3>Place of residence</h3>
                     <input type="text" id="location" />
                 </div>
 
                 <div>
-                    <label htmlFor='email'>E-mail</label>
-                    <input type="email" id="email" autoComplete='on' size="10" placeholder="example@email.com"/>
+                    <h3>E-mail</h3>
+                    <input type="email" id="email" autoComplete='on' size="5" placeholder="example@email.com"/>
                 </div>
             </div>
         </>

@@ -34,12 +34,21 @@ function App() {
 
       <div id="resume-wrapper">
         <div id='general-wrapper' className="section-wrapper">
-          <h2>General</h2>
+          <div className="title-wrapper">
+            <h2>General</h2>
+          </div>
           <General />
         </div>
 
         <div id='education-wrapper' className='section-wrapper'>
-          <h2>Education</h2>
+          <div className="title-wrapper">
+            <h2>Education</h2>
+            <button
+              id='add-education'
+              onClick={() => addItem('education')}>
+              Add
+            </button>
+          </div>
           <table id='education-table'>
             <thead>
               <tr>
@@ -57,15 +66,16 @@ function App() {
               ) }
             </tbody>
           </table>
-          <button
-            id='add-education'
-            onClick={() => addItem('education')}>
-            Add
-          </button>
         </div>
-        
+
         <div id='experience-wrapper' className='section-wrapper'>
-          <h2>Experience</h2>
+          <div className="title-wrapper">
+            <h2>Experience</h2>
+            <button id='add-experience'
+              onClick={() => addItem('experience')}>
+              Add
+            </button>
+          </div>
           <table id='experience-table'>
             <thead>
               <tr>
@@ -83,11 +93,6 @@ function App() {
               ) }
             </tbody>
           </table>
-
-          <button id='add-experience'
-            onClick={() => addItem('experience')}>
-            Add
-          </button>
         </div>
 
       </div>
