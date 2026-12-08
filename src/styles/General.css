@@ -1,9 +1,9 @@
-div.box-wrapper {
+.box-wrapper {
     display: flex;
     flex-direction: column;
     border: 2px solid black;
 
-    & label {
+    & label, span {
         padding: 6px;
         border-bottom: 1px solid black;
     }
@@ -45,14 +45,15 @@ div.box-wrapper {
 
 #location-email-wrapper {
     flex-direction: row;
-    gap: 2px;
-    background-color: black;
+
+    & > :nth-child(1) {
+        border-right: 2px solid black;
+    }
 
     & div {
         display: flex;
         flex-direction: column;
         flex: auto;
-        background-color: white;
 
         & label {
             border-bottom: 1px solid black;

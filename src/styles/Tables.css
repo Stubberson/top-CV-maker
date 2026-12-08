@@ -1,0 +1,88 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid black;
+
+    & thead {
+        border-bottom: 1px solid black;
+    }
+
+    & tr {
+        display: flex;
+        align-items: center;
+        min-width: fit-content;
+        padding: 2px;
+    }
+
+    & tbody tr:not(tr:last-of-type) {
+        border-bottom: 1px solid black;
+    }
+
+    & th, td {
+        width: 100%;
+        text-align: left;
+        font-weight: 300;
+        padding: 6px;
+    }
+
+    & textarea {
+        resize: vertical;
+        width: 100%;
+        border: none;
+    }
+
+    & textarea:focus {
+        background-color: aliceblue;
+        outline: 1px solid red;
+    }
+
+    & input {
+        width: 100%;
+        border: none;
+    }
+
+    & .date-col, .placeholder-col, td:has(input[type='date']), td:has(button) {
+        min-width: 80px;
+        max-width: 80px;
+    }
+
+    & input:focus {
+        background-color: transparent;
+        outline: none;
+    }
+
+    & td:has(input:focus) {
+        background-color: aliceblue;
+        outline: 1px solid red;
+    }
+}
+
+@media screen and (width < 1024px) {
+    table {
+        display: flex;
+        white-space: nowrap;
+
+        & tbody {
+            display: flex;
+            overflow: scroll;
+        }
+
+        & tr {
+            flex-direction: column;
+        }
+
+        & thead {
+            border-bottom: none;
+            border-right: 1px solid black;
+        }
+
+        & tbody tr:not(tr:last-of-type) {
+            border-bottom: none;
+            border-right: 1px solid black;
+        }
+
+        & textarea {
+            resize: horizontal;
+        }
+    }
+}
