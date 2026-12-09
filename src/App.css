@@ -7,8 +7,10 @@
     --red-highlight: rgb(237, 118, 129);
 }
 
-body {
-    padding: 24px;
+div#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 *, *::before, *::after {
@@ -23,8 +25,13 @@ body {
     margin: 0;
 }
 
-h2, h3 {
-    font-weight: 100;
+#resume-wrapper {
+    padding: 24px;
+    flex-grow: 1;
+}
+
+h1 {
+    margin: 24px;
 }
 
 input, textarea {
@@ -65,5 +72,21 @@ button:hover {
 
     & button:focus {
         outline: 1px solid var(--blue-highlight);
+    }
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px;
+
+    background-color: #efefef;
+}
+
+@media screen and (width < 1024px) {
+    footer {
+        position: static;
     }
 }

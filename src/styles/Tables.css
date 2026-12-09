@@ -14,7 +14,7 @@ table {
     }
 
     & .placeholder-col {
-        min-height: 33px;
+        min-height: 34px;
     }
 
     & tbody tr:not(tr:last-of-type) {
@@ -68,6 +68,15 @@ table {
         display: flex;
         white-space: nowrap;
 
+        & thead {
+            border-bottom: none;
+            border-right: 1px solid black;
+        }
+
+        & th {
+            min-width: 125px;
+        }
+
         & tbody {
             display: flex;
             overflow: scroll;
@@ -77,18 +86,21 @@ table {
             flex-direction: column;
         }
 
-        & thead {
-            border-bottom: none;
-            border-right: 1px solid black;
-        }
-
         & tbody tr:not(tr:last-of-type) {
             border-bottom: none;
             border-right: 1px solid black;
         }
 
+        & td:has(input:focus) {
+            outline-offset: -1px;
+        }
+
         & textarea {
             resize: horizontal;
+        }
+
+        & #main-responsibilities {
+            min-height: 55px;
         }
     }
 }

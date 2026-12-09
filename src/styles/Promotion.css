@@ -1,0 +1,10 @@
+#about-text {
+    resize: vertical;
+    border: none;
+}
+
+#about-text:focus {
+    background-color: aliceblue;
+    outline: 1px solid var(--blue-highlight);
+    outline-offset: -1px;
+}
