@@ -31,7 +31,10 @@ function App() {
 
   return (
     <>
-      <h1>Create your Resumé</h1>
+      <div id="header-wrapper">
+        <h1>Create your Resumé</h1>
+        <button id='print-button' onClick={() => window.print()}>Print</button>
+      </div>
 
       <div id="resume-wrapper">
         <div id='general-wrapper' className="section-wrapper">

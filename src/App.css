@@ -30,8 +30,11 @@ div#root {
     flex-grow: 1;
 }
 
-h1 {
-    margin: 24px;
+#header-wrapper {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding: 24px 24px 0 24px;
 }
 
 input, textarea {
@@ -45,11 +48,16 @@ input::placeholder, textarea::placeholder {
 button {
     min-width: 50px;
     max-height: fit-content;
+    border: 1px solid black;
 }
 
 button:hover {
     background-color: rgb(215, 215, 215);
     cursor: pointer;
+}
+
+button:focus {
+    outline: 1px solid var(--blue-highlight);
 }
 
 .section-wrapper {
@@ -88,5 +96,32 @@ footer {
 @media screen and (width < 1024px) {
     footer {
         position: static;
+    }
+}
+
+@media print {
+    /* disables the browser additions like time stamp, site title, etc. */
+    @page {
+        margin: 0;
+    }
+
+    input, textarea { 
+        font-size: 8pt; 
+    }
+
+    h1 {
+        display: none;
+    }
+
+    button {
+        display: none;
+    }
+
+    textarea::-webkit-resizer {
+        display: none;
+    }
+
+    footer {
+        display: none;
     }
 }
