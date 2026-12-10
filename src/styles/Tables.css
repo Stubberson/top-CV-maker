@@ -24,6 +24,10 @@ table {
         width: 100%;
         text-align: left;
         padding: 6px;
+
+        & div {
+            display: flex;
+        }
     }
 
     & td:has(textarea) {
@@ -32,8 +36,11 @@ table {
 
     & textarea {
         display: block;
-        resize: vertical;
         width: 100%;
+        min-height: 55px;
+        field-sizing: content;
+        resize: none;
+        
         border: none;
         padding: 6px;
         background-color: transparent;
@@ -94,10 +101,12 @@ table {
         }
 
         & textarea {
-            resize: horizontal;
+            field-sizing: unset;
+            max-width: unset;
+            resize: none;
         }
 
-        & #main-responsibilities {
+        & .textarea-col {
             min-height: 55px;
         }
     }

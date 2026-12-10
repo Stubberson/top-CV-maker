@@ -34,6 +34,7 @@ function App() {
       <div id="header-wrapper">
         <h1>Create your Resumé</h1>
         <button id='print-button' onClick={() => window.print()}>Print</button>
+        <span id="today-date">{Temporal.Now.plainDateISO().toLocaleString('en-US', { day: 'numeric', month: 'short', year: 'numeric'})}</span>
       </div>
 
       <div id="resume-wrapper">
@@ -56,9 +57,9 @@ function App() {
           <table id='education-table'>
             <thead>
               <tr>
-                <th scope='col'>Institution</th>
-                <th scope='col'>Degree title</th>
-                <th scope='col'>Programme</th>
+                <th scope='col' className='textarea-col'>Institution</th>
+                <th scope='col' className='textarea-col'>Degree title</th>
+                <th scope='col' className='textarea-col'>Programme</th>
                 <th scope='col' className='date-col'>Start date</th>
                 <th scope='col' className='date-col'>End date</th>
                 <th scope='col' className='placeholder-col'>{/* placeholder: balances the table */}</th>
@@ -83,9 +84,9 @@ function App() {
           <table id='experience-table'>
             <thead>
               <tr>
-                <th scope='col'>Organisation</th>
-                <th scope='col'>Role</th>
-                <th scope='col' id='main-responsibilities'>Main responsibilities</th>
+                <th scope='col' className='textarea-col'>Organisation</th>
+                <th scope='col' className='textarea-col'>Role</th>
+                <th scope='col' id='responsibilities' className='textarea-col'>Main responsibilities</th>
                 <th scope='col' className='date-col'>Start date</th>
                 <th scope='col' className='date-col'>End date</th>
                 <th scope='col' className='placeholder-col'>{/* placeholder: balances the table */}</th>

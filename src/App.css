@@ -106,7 +106,17 @@ footer {
     }
 
     input, textarea { 
-        font-size: 8pt; 
+        font-size: 8pt;
+    }
+
+    #dob-wrapper {
+        & input {
+            border: none;
+        }
+    }
+
+    & #responsibilities {
+        text-wrap: nowrap;
     }
 
     h1 {

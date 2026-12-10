@@ -4,9 +4,9 @@ function EducationItem({ id, onRemove }) {
     return (
         // return a table row that's added onto education table
         <tr className='education-item'>
-            <td><input type="text" name="instituiton" placeholder='e.g. Aalto University' /></td>
-            <td><input type="text" name="degree-title" placeholder='e.g. MSc' /></td>
-            <td><input type="text" name="programme" placeholder='e.g. Geoinformatics' /></td>
+            <td><textarea autoComplete='off' name='institution' placeholder='e.g. Aalto University' /></td>
+            <td><textarea autoComplete='off' name='degree' placeholder='e.g. MSc' /></td>
+            <td><textarea autoComplete='off' name='programme' placeholder='e.g. Geoinformatics' /></td>
             <td><input type="date" name="start-date"/></td>
             <td><input type="date" name="end-date"/></td>
             
