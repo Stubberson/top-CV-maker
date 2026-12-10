@@ -1,6 +1,7 @@
 #about-text {
     resize: vertical;
     border: none;
+    padding: 6px;
 }
 
 #about-text:focus {
