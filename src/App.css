@@ -105,21 +105,19 @@ footer {
         margin: 0;
     }
 
+    h1 {
+        display: none;
+    }
+
     input, textarea { 
         font-size: 8pt;
     }
 
-    #dob-wrapper {
-        & input {
-            border: none;
-        }
+    input::placeholder, textarea::placeholder {
+        color: transparent;
     }
 
-    & #responsibilities {
-        text-wrap: nowrap;
-    }
-
-    h1 {
+    textarea::-webkit-resizer {
         display: none;
     }
 
@@ -127,11 +125,33 @@ footer {
         display: none;
     }
 
-    textarea::-webkit-resizer {
+    /* no 'remove' col on the print */
+    th:last-of-type, td:last-of-type {
         display: none;
+    }
+
+    table textarea {
+        max-width: 110pt;
+        min-width: 110pt;
+        max-height: max-content;
+        min-height: max-content;
+        field-sizing: content;
+        resize: none;
+
+        text-wrap: pretty;
     }
 
     footer {
         display: none;
+    }
+
+     #dob-wrapper {
+        & input {
+            border: none;
+        }
+    }
+
+    & #responsibilities {
+        text-wrap: nowrap;
     }
 }
