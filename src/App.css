@@ -47,7 +47,7 @@ input::placeholder, textarea::placeholder {
 
 button {
     min-width: 50px;
-    max-height: fit-content;
+    max-height: 24px;
     border: 1px solid black;
 }
 
@@ -137,7 +137,14 @@ footer {
         min-height: max-content;
         field-sizing: content;
         resize: none;
+        text-wrap: pretty;
+    }
 
+    textarea {
+        max-height: max-content;
+        min-height: max-content;
+        field-sizing: content;
+        resize: none;
         text-wrap: pretty;
     }
 

@@ -30,11 +30,21 @@ table {
     }
 
     & td:has(button) {
-        padding-left: 3px;
+        display: flex;
+        justify-content: space-evenly;
     }
 
     & td:has(textarea) {
         padding: 0;
+    }
+
+    td:has(input) {
+        padding-left: 6px;
+    }
+
+    & td:has(input:focus) {
+        background-color: aliceblue;
+        outline: 1px solid var(--blue-highlight);
     }
 
     & textarea {
@@ -68,9 +78,23 @@ table {
         cursor: pointer;
     }
 
-    & td:has(input:focus) {
-        background-color: aliceblue;
-        outline: 1px solid var(--blue-highlight);
+    & button {
+        position: relative;
+    }
+
+    & button.order-backward::before {
+        content: url('../assets/arrow.svg');
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+    }
+
+    & button.order-forward::before {
+        content: url('../assets/arrow.svg');
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        rotate: 180deg;
     }
 }
 
@@ -102,6 +126,11 @@ table {
             border-right: 1px solid black;
         }
 
+        & td:has(input) {
+            padding: 6px 12px 6px 6px;
+            min-height: 33px;
+        }
+
         & td:has(input:focus) {
             outline-offset: -1px;
         }
@@ -112,6 +141,23 @@ table {
 
         & .textarea-col {
             min-height: 55px;
+        }
+
+        & td:has(button) {
+            padding: 5px;
+            justify-content: space-between;
+        }        
+
+        & button.order-backward, button.order-forward {
+            min-width: 20px;
+        }
+
+        & button.order-backward::before {
+            rotate: 270deg;
+        }
+
+        & button.order-forward::before {
+            rotate: 90deg;
         }
     }
 }

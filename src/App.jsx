@@ -29,6 +29,41 @@ function App() {
     }
   }
 
+  // allows user to order items in education/experience
+  function orderItem(itemType, itemId, direction) {
+    if (itemType === 'education') {
+      setEducationItems(prev => {
+        const movableItem = prev.filter(item => item.id === itemId)[0]
+        const movableItemIdx = prev.findIndex(item => item.id === itemId)
+
+        if (direction === 'backward' && movableItemIdx > 0) {
+          prev = prev.toSpliced(movableItemIdx - 1, 0, movableItem)
+          prev = prev.toSpliced(movableItemIdx + 1, 1)
+        } else if (direction === 'forward' && movableItemIdx < prev.length - 1) {
+          prev = prev.toSpliced(movableItemIdx + 2, 0, movableItem)
+          prev = prev.toSpliced(movableItemIdx, 1)
+        }
+
+        return [...prev]
+      })
+    } else if (itemType === 'experience') {
+      setExperienceItems(prev => {
+        const movableItem = prev.filter(item => item.id === itemId)[0]
+        const movableItemIdx = prev.findIndex(item => item.id === itemId)
+
+        if (direction === 'backward' && movableItemIdx > 0) {
+          prev = prev.toSpliced(movableItemIdx - 1, 0, movableItem)
+          prev = prev.toSpliced(movableItemIdx + 1, 1)
+        } else if (direction === 'forward' && movableItemIdx < prev.length - 1) {
+          prev = prev.toSpliced(movableItemIdx + 2, 0, movableItem)
+          prev = prev.toSpliced(movableItemIdx, 1)
+        }
+
+        return [...prev]
+      })
+    }
+  }
+
   return (
     <>
       <div id="header-wrapper">
@@ -67,7 +102,12 @@ function App() {
             </thead>
             <tbody>
               { educationItems.map(item =>
-                <EducationItem key={item.id} id={item.id} onRemove={() => removeItem('education', item.id)} />
+                <EducationItem 
+                  key={item.id}
+                  id={item.id} 
+                  onRemove={() => removeItem('education', item.id)} 
+                  onOrder={direction => orderItem('education', item.id, direction)}
+                />
               ) }
             </tbody>
           </table>
@@ -94,7 +134,12 @@ function App() {
             </thead>
             <tbody>
               { experienceItems.map(item =>
-                <ExperienceItem key={item.id} id={item.id} onRemove={() => removeItem('experience', item.id)} />
+                <ExperienceItem 
+                  key={item.id}
+                  id={item.id}
+                  onRemove={() => removeItem('experience', item.id)} 
+                  onOrder={direction => orderItem('experience', item.id, direction)}
+                />
               ) }
             </tbody>
           </table>
